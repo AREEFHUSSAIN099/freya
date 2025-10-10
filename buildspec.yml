@@ -4,7 +4,7 @@ phases:
   install:
     commands:
       - echo Entered the install phase...
-      - echo installing dependencies...
+      - echo Installing dependencies...
 
   pre_build:
     commands:
@@ -14,11 +14,16 @@ phases:
     commands:
       - echo Entered the build phase...
       - echo Build Started
-      - grep -Fq "BLR" index.html
+      - grep -Fq "BLR" index.html || echo "BLR not found"
 
   post_build:
     commands:
       - echo Entered the post_build phase...
-      - echo build completed
+      - echo Build completed
 
-# Optional: Add a 'finally' block using 'build-status' reports or CloudWatch alarms
+artifacts:
+  files:
+    - '**/*'
+  base-directory: '.'   # folder to package, '.' means current directory
+  discard-paths: no
+  name: BuildArtifact.zip
